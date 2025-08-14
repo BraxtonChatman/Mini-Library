@@ -1,0 +1,47 @@
+html, body {
+    margin: 0;
+}
+
+.container{
+    display: flex;
+    flex-direction: row;
+}
+
+.libDisplay{
+    background-color: rgb(213, 213, 250);
+    flex: 1;
+    height: 100vh;
+    padding: 50px;
+}
+
+.libList{
+    border: 1px solid gray;
+    width: 30vw;
+    height: 40vh;
+    overflow-y: scroll;
+}
+
+.libItem{
+    border: 1px grey solid;
+    padding: 25px 20px;
+}
+
+.addBook{
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    flex: 0.5;
+    padding: 75px 50px;
+    gap: 20px;
+}
+
+label {
+    min-width: 120px;
+    display: inline-block;
+
+}
+
+#addBookButton{
+    max-width: 150px;
+    margin-left: 135px;
+}
