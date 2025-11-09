@@ -1,42 +1,50 @@
-let addButton = document.querySelector("#addBookButton");
-let title = document.querySelector("#book_title");
-let author = document.querySelector("#book_author");
-let numPages = document.querySelector("#book_pages");
-let libList = document.querySelector(".libList");
-let bookList = [];
 
-function Book(title, author, pages, read=true){
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.id = crypto.randomUUID();
+class App{
+    constructor(){
+        this.addButton = document.querySelector("#addBookButton");
+        this.title = document.querySelector("#book_title");
+        this.author = document.querySelector("#book_author");
+        this.numPages = document.querySelector("#book_pages");
+        this.libList = document.querySelector(".libList");
+        this.bookList = [];
+
+        this.addButton.addEventListener("click", (event) => {
+            this.addBook(event); 
+        });
+    }
+
+    addBook(){
+        event.preventDefault();
+        let newBook = new Book(this.title.value, this.author.value, this.numPages.value);
+        this.title.value = "";
+        this.author.value = "";
+        this.numPages.value = "";
+        this.bookList.push(newBook);
+        this.addBookToList(newBook);
+    }
+
+    addBookToList(newBook){
+        let libItem = document.createElement("div");
+        libItem.setAttribute("class", "libItem");
+
+        libItem.textContent = `
+            Title:           ${newBook.title},
+            Author:          ${newBook.author},
+            Number of Pages: ${newBook.pages},
+            Read:            ${newBook.read}`;
+
+        this.libList.appendChild(libItem);
+    }
 }
 
-
-addButton.addEventListener("click", addBook);
-
-function addBook(){
-    event.preventDefault();
-    let newBook = new Book(title.value, author.value, numPages.value);
-    title.value = "";
-    author.value = "";
-    numPages.value = "";
-    bookList.push(newBook);
-    addBookToList(newBook);
+class Book{
+    constructor(title, author, pages, read=true){
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID();
+    }
 }
 
-function addBookToList(newBook){
-    let libItem = document.createElement("div");
-    libItem.setAttribute("class", "libItem");
-
-
-    libItem.textContent = `
-        Title:           ${newBook.title}
-        Author:          ${newBook.author}
-        Number of Pages: ${newBook.pages}
-        Read:            ${newBook.read}`;
-
-    libList.appendChild(libItem);
-}
-
+let page = new App();
