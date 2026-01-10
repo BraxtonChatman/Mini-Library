@@ -1,6 +1,6 @@
 # Mini Library
 
-A simple web application to keep track of books in your personal library. Users can add books with a title, author, number of pages, and track whether the book has been read.
+A web application to keep track of books in your personal library. Users can add books with a title, author, number of pages, and track whether the book has been read.
 
 ## Features
 
@@ -33,4 +33,5 @@ A simple web application to keep track of books in your personal library. Users 
 2. A `Book` object is created using the input values and assigned a unique ID.
 3. The book is added to the `bookList` array.
 4. The book details are displayed dynamically in the library section.
+
 
